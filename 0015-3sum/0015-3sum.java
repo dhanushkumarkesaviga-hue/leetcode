@@ -9,7 +9,7 @@ class Solution {
        
         int sum = 0;
         while (ind < nums.length-2) {
-            if ( l >= r) {
+            if ( ind< nums.length-2 &&!(l <r)) {
                 ind++;
                 l = ind + 1;
                 r = nums.length - 1; continue;
