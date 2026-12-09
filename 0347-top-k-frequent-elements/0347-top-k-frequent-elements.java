@@ -13,7 +13,7 @@ class Solution {
             list.add(c);
         }
 
-        // Sort based on frequency
+        
         Collections.sort(list, (a, b) -> 
             map.get(b) - map.get(a)
         );
