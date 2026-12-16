@@ -1,29 +1,31 @@
+
 class Solution {
     public int compress(char[] chars) {
-        String res = "";
-        int count = 1;
-        char current =chars[0] ;
-        for (int i = 1; i < chars.length; i++) {
-         
-            if (current == chars[i]) {
+
+        int l = 0;
+        int i = 0;
+
+        while (i < chars.length) {
+
+            char c = chars[i];
+            int count = 0;
+
+            while (i < chars.length && chars[i] == c) {
                 count++;
-            } else {
-                res += current;
-                if (count != 1) {
-                    res += count;
+                i++;
+            }
+
+            chars[l++] = c;
+
+            if (count > 1) {
+                String s = String.valueOf(count);
+
+                for (int j = 0; j < s.length(); j++) {
+                    chars[l++] = s.charAt(j);
                 }
-                current = chars[i];
-                count = 1;
             }
         }
-         res+=current;
-        if(count!=1){
-           
-            res+=count;
-        }
-        for(int i= 0;i<res.length();i++){
-        
-            chars[i]=res.charAt(i);
-        }
-    return res.length();}
+
+        return l;
+    }
 }
